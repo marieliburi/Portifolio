@@ -1,213 +1,664 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Marieli-Buri</title>
+    <meta name="description" content="Portfólio de Marieli Buri — Desenvolvedora de Software, Ciência de Dados & Inteligência Artificial. Pesquisadora PIBICT-CEETEPS e estudante na FATEC Ourinhos.">
+    <meta name="author" content="Marieli Buri">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://marieli-buri.vercel.app/">
+    <meta property="og:title" content="Marieli Buri — Software, Ciência de Dados & IA">
+    <meta property="og:description" content="Desenvolvedora de Software, Estagiária de TI na Prefeitura de Ourinhos e Pesquisadora de Iniciação Científica (PIBICT-CEETEPS).">
+    <meta name="theme-color" content="#111322">
+    <title>Marieli Buri — Software, Ciência de Dados & IA</title>
+
+    <!-- Favicon minimalista em SVG -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+    <!-- Google Fonts: Plus Jakarta Sans + Inter (editorial) e JetBrains Mono (detalhes técnicos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Folhas de estilo separadas (base + responsividade) -->
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="responsividade.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <!-- Fonte Jura -->
-    <link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
-    <header class="navbar">
-        <span class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></span>
-        <nav>
-            <div id="menu-name" class="menu-name">SOBRE MIM</div>
-            <ul>
-                <li><a href="#sobre" onclick="scrollToSection('sobre')">SOBRE MIM</a></li>
-                <li><a href="#habilidades" onclick="scrollToSection('habilidades')">HABILIDADES</a></li>
-                <li><a href="#projetos" onclick="scrollToSection('projetos')">PROJETOS</a></li>
-                <li><a href="#contato" onclick="scrollToSection('contato')">CONTATO</a></li>
-            </ul>              
-            <!-- Botão de modo noturno -->
-            <label class="switch">
-                <input type="checkbox" id="theme-toggle" onchange="toggleDarkMode()">
-                <span class="slider"></span>
-            </label>      
-        </nav>
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+
+    <!-- =========================================================
+         NAVEGAÇÃO FIXA MINIMALISTA
+    ========================================================== -->
+    <header class="site-header" id="topo">
+        <div class="container header-inner">
+            <a href="#inicio" class="brand" aria-label="Voltar ao início - Marieli Buri">
+                <span class="brand-name">Marieli Buri</span>
+            </a>
+
+            <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+                <ul class="nav-list">
+                    <li><a href="#inicio" class="nav-link active">Início</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    <li><a href="#habilidades" class="nav-link">Tech Stack</a></li>
+                    <li><a href="#projetos" class="nav-link">Projetos</a></li>
+                    <li><a href="#conquistas" class="nav-link">Produção</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button
+                    type="button"
+                    class="icon-btn theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Alternar entre modo escuro e claro"
+                    title="Alternar tema"
+                >
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                    </svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button
+                    type="button"
+                    class="icon-btn menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Abrir menu de navegação"
+                    aria-expanded="false"
+                    aria-controls="main-nav"
+                >
+                    <span class="hamburger-lines" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+        </div>
+        <div class="scroll-progress" aria-hidden="true">
+            <span class="scroll-progress__bar" id="scroll-progress-bar"></span>
+        </div>
     </header>
-    <script src="script.js"></script>
-    <br>    
-    <h1>
-        <span class="badge-blue"><i class="fas fa-code"></i>Desenvolvedora</span> <br>
-        <span class="badge-orange"><i class="fas fa-cogs"></i>de Sistemas</span>
-    </h1>
-    <!-- Seção sobre mim-->
-    <section id="sobre">    
 
-        <img class="forma-inicio" src="imagens/forma-inicio.png" alt="Imagem com nome e foto da Desenvolvedora">
-        <div class="subir">
-        <h2 class="h2Sobre">Sobre mim</h2>
-        <div id="centralizar">
-            <div class="container-divs">
-                <div class="div1">
-                    <p>Olá! Meu nome é Marieli e sou apaixonada por tecnologia, inovação e projetos. Desde que comecei a explorar o mundo da programação, venho desenvolvendo projetos que combinam criatividade, funcionalidade e resolução de problemas.</p>
+    <!-- =========================================================
+         CONTEÚDO PRINCIPAL
+    ========================================================== -->
+    <main id="conteudo-principal">
+
+        <!-- =====================================================
+             HERO SECTION (EDITORIAL, ALINHADO À ESQUERDA)
+        ====================================================== -->
+        <section class="hero section" id="inicio" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-top">
+                    <div class="hero-content reveal">
+                        <h1 id="hero-title" class="hero-title">Marieli Buri</h1>
+
+                        <p class="hero-role" aria-live="polite">
+                            <span id="typed-role">Desenvolvedora de Software | Ciência de Dados &amp; IA</span>
+                            <span class="cursor" aria-hidden="true"></span>
+                        </p>
+
+                        <p class="hero-description">
+                            Desenvolvo software, trabalho com dados e pesquiso Inteligência Artificial. Do código ao modelo em produção, gosto de resolver problemas reais com tecnologia.
+                        </p>
+
+                        <div class="hero-cta">
+                            <a href="#projetos" class="btn btn-primary">
+                                <span>Ver Projetos</span>
+                                <span class="arrow" aria-hidden="true">→</span>
+                            </a>
+                            <!-- TODO: Atualize o link do currículo abaixo caso publique uma nova versão -->
+                            <a href="https://drive.google.com/file/d/1nLcTuba5lKGuh9iJD4E_768sd9l59vMA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path>
+                                </svg>
+                                <span>Baixar Currículo</span>
+                            </a>
+                        </div>
+
+                        <div class="hero-meta">
+                            <div class="hero-socials" aria-label="Links sociais">
+                                <!-- TODO: Confira seu link do GitHub -->
+                                <a href="https://github.com/marieliburi" target="_blank" rel="noopener noreferrer" class="text-link">
+                                    <span>GitHub</span>
+                                    <span class="arrow-diag" aria-hidden="true">↗</span>
+                                </a>
+                                <!-- TODO: Confira seu link do LinkedIn -->
+                                <a href="https://www.linkedin.com/in/marieli-buri/" target="_blank" rel="noopener noreferrer" class="text-link">
+                                    <span>LinkedIn</span>
+                                    <span class="arrow-diag" aria-hidden="true">↗</span>
+                                </a>
+                                <a href="mailto:mariburi2105@gmail.com" class="text-link">
+                                    <span>mariburi2105@gmail.com</span>
+                                    <span class="arrow-diag" aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual reveal" aria-hidden="true">
+                        <canvas id="hero-network" class="hero-network"></canvas>
+                    </div>
                 </div>
-                <div class="div2">
-                    <p><b>Formação: </b><br>
-                        Atualmente, estou cursando Análise e Desenvolvimento de Sistemas, na Fatec Ourinhos, além de ter concluído a formação técnica em Desenvolvimento de Sistemas na Etec Jacinto Ferreira de Sá.</p>
+
+                <dl class="hero-facts reveal" aria-label="Resumo acadêmico e profissional">
+                    <div class="fact-item">
+                        <dt>Atuação Atual</dt>
+                        <dd>Estagiária de TI (Programação) · Prefeitura de Ourinhos</dd>
+                    </div>
+                    <div class="fact-item">
+                        <dt>Formação</dt>
+                        <dd>ADS (Graduada) &amp; Ciência de Dados · FATEC Ourinhos</dd>
+                    </div>
+                    <div class="fact-item">
+                        <dt>Pesquisa &amp; Publicação</dt>
+                        <dd>PIBICT-CEETEPS · Artigo RSD (2025)</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             01. SOBRE MIM
+        ====================================================== -->
+        <section class="section section--bordered" id="sobre" aria-labelledby="sobre-title">
+            <div class="container">
+                <header class="section-header reveal">
+                    <span class="section-number">01.</span>
+                    <div>
+                        <h2 id="sobre-title" class="section-title">Sobre Mim</h2>
+                        <p class="section-subtitle">
+                            Base sólida em engenharia de software aliada à pesquisa aplicada em ciência de dados e inteligência artificial.
+                        </p>
+                    </div>
+                </header>
+
+                <div class="about-grid">
+                    <article class="surface-card about-card about-card--bio reveal">
+                        <h3 class="card-heading">Trajetória &amp; Momento Atual</h3>
+                        <div class="current-role-callout">
+                            <span class="current-role-label">Atuação atual</span>
+                            <strong>Estagiária de TI (Programação) — Prefeitura de Ourinhos</strong>
+                        </div>
+                        <p>
+                            Sou <strong>Marieli Buri</strong>, desenvolvedora apaixonada por transformar problemas reais em sistemas bem projetados e análises orientadas a dados. Atualmente, atuo como <strong>estagiária de TI em desenvolvimento/programação na Prefeitura de Ourinhos</strong>, contribuindo na construção de aplicações do sistema corporativo, e como pesquisadora de Iniciação Científica (<strong>PIBICT-CEETEPS</strong>).
+                        </p>
+                        <p>
+                            Minha atuação transita entre o desenvolvimento full-stack e desktop (React, TypeScript, Flask, PySide6) e projetos de Inteligência Artificial, Visão Computacional, estatística aplicada e pipelines de dados ambientais com imagens de satélite.
+                        </p>
+                    </article>
+
+                    <article class="surface-card about-card reveal">
+                        <h3 class="card-heading">Formação Acadêmica</h3>
+                        <ul class="education-list">
+                            <li class="education-item">
+                                <span class="edu-status edu-status--active">Em andamento</span>
+                                <h4>Graduação em Ciência de Dados</h4>
+                                <p>FATEC Ourinhos</p>
+                            </li>
+                            <li class="education-item">
+                                <span class="edu-status">Concluída</span>
+                                <h4>Análise e Desenvolvimento de Sistemas</h4>
+                                <p>FATEC Ourinhos</p>
+                            </li>
+                            <li class="education-item">
+                                <span class="edu-status">Técnico</span>
+                                <h4>Desenvolvimento de Sistemas</h4>
+                                <p>ETEC Jacinto Ferreira de Sá</p>
+                            </li>
+                        </ul>
+                    </article>
                 </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             02. TECH STACK / HABILIDADES
+        ====================================================== -->
+        <section class="section section--bordered" id="habilidades" aria-labelledby="habilidades-title">
+            <div class="container">
+                <header class="section-header reveal">
+                    <span class="section-number">02.</span>
+                    <div>
+                        <h2 id="habilidades-title" class="section-title">Habilidades &amp; Tech Stack</h2>
+                        <p class="section-subtitle">
+                            Linguagens, bibliotecas e ferramentas utilizadas em projetos de software, dados e pesquisa científica.
+                        </p>
+                    </div>
+                </header>
+
+                <div class="skills-grid">
+                    <!-- Categoria 1: IA & Ciência de Dados -->
+                    <article class="surface-card skill-card reveal">
+                        <div class="skill-card-header">
+                            <svg class="skill-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                            </svg>
+                            <h3>IA &amp; Ciência de Dados</h3>
+                        </div>
+                        <p class="skill-caption">Visão computacional, modelos neurais e análise geoespacial.</p>
+                        <ul class="badge-list">
+                            <li class="tech-badge">Python</li>
+                            <li class="tech-badge">OpenCV</li>
+                            <li class="tech-badge">Ultralytics YOLO</li>
+                            <li class="tech-badge">TensorFlow / Keras</li>
+                            <li class="tech-badge">Deep Learning</li>
+                            <li class="tech-badge">Pandas</li>
+                            <li class="tech-badge">xarray</li>
+                            <li class="tech-badge">GeoPandas</li>
+                        </ul>
+                    </article>
+
+                    <!-- Categoria 2: Desenvolvimento Web & Desktop -->
+                    <article class="surface-card skill-card reveal">
+                        <div class="skill-card-header">
+                            <svg class="skill-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                            <h3>Desenvolvimento Web &amp; Desktop</h3>
+                        </div>
+                        <p class="skill-caption">Interfaces web responsivas, APIs e aplicações desktop nativas.</p>
+                        <ul class="badge-list">
+                            <li class="tech-badge">TypeScript</li>
+                            <li class="tech-badge">JavaScript</li>
+                            <li class="tech-badge">React</li>
+                            <li class="tech-badge">Flask</li>
+                            <li class="tech-badge">PySide6 (Qt6)</li>
+                            <li class="tech-badge">HTML5</li>
+                            <li class="tech-badge">CSS3</li>
+                            <li class="tech-badge">Leaflet.js</li>
+                        </ul>
+                    </article>
+
+                    <!-- Categoria 3: Banco de Dados, Cloud & Ferramentas -->
+                    <article class="surface-card skill-card reveal">
+                        <div class="skill-card-header">
+                            <svg class="skill-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                                <path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"></path>
+                                <path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"></path>
+                            </svg>
+                            <h3>Banco de Dados, Cloud &amp; Ferramentas</h3>
+                        </div>
+                        <p class="skill-caption">Persistência, infraestrutura em nuvem e streaming de vídeo.</p>
+                        <ul class="badge-list">
+                            <li class="tech-badge">SQL</li>
+                            <li class="tech-badge">SQLite</li>
+                            <li class="tech-badge">Supabase</li>
+                            <li class="tech-badge">Git / GitHub</li>
+                            <li class="tech-badge">Linux</li>
+                            <li class="tech-badge">AWS (S3 / CloudShell)</li>
+                            <li class="tech-badge">FFmpeg</li>
+                            <li class="tech-badge">RTSP / ONVIF</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             03. PROJETOS EM DESTAQUE (LISTA ESTRUTURADA EDITORIAL)
+        ====================================================== -->
+        <section class="section section--bordered" id="projetos" aria-labelledby="projetos-title">
+            <div class="container">
+                <header class="section-header reveal">
+                    <span class="section-number">03.</span>
+                    <div>
+                        <h2 id="projetos-title" class="section-title">Projetos em Destaque</h2>
+                        <p class="section-subtitle">
+                            Sistemas web e desktop, pipelines de dados ambientais e projetos de pesquisa aplicada em IA.
+                        </p>
+                    </div>
+                </header>
+
+                <div class="projects-grid">
+                    <!-- Projeto 1 -->
+                    <article class="surface-card project-card reveal">
+                        <div class="project-card-top">
+                            <div class="project-card-id">
+                                <span class="project-icon project-icon--png">
+                                    <img src="imagens/vigilante.png" alt="Ícone de câmera de segurança do projeto Vigilante" loading="lazy">
+                                </span>
+                                <span class="project-index">01</span>
+                            </div>
+                            <span class="project-status project-status--active">Em desenvolvimento · IC</span>
+                        </div>
+                        <h3 class="project-title">Vigilante — Sistema de Monitoramento e Detecção de Anomalias com IA</h3>
+                        <p class="project-description">
+                            Projeto de pesquisa e desenvolvimento de uma aplicação desktop voltada à segurança preventiva, utilizando Inteligência Artificial e Visão Computacional para análise de vídeo em tempo real e apoio à tomada de decisão, com foco em privacidade de dados.
+                        </p>
+                        <ul class="project-tags" aria-label="Tecnologias do projeto">
+                            <li>Python</li>
+                            <li>Visão Computacional</li>
+                            <li>Deep Learning</li>
+                            <li>Desktop</li>
+                        </ul>
+                        <div class="project-links">
+                            <span class="project-note">Pesquisa PIBICT-CEETEPS</span>
+                        </div>
+                    </article>
+
+                    <!-- Projeto 2 -->
+                    <article class="surface-card project-card reveal">
+                        <div class="project-card-top">
+                            <div class="project-card-id">
+                                <span class="project-icon project-icon--png">
+                                    <img src="imagens/postit.png" alt="Ícone de post-it do projeto Gerenciador SME" loading="lazy">
+                                </span>
+                                <span class="project-index">02</span>
+                            </div>
+                            <span class="project-status">Web Corporativo</span>
+                        </div>
+                        <h3 class="project-title">Gerenciador SME — Sistema Interno de Gestão e Kanban</h3>
+                        <p class="project-description">
+                            Aplicação web corporativa para gestão de demandas e produtividade. Inclui quadro Kanban com cards priorizados por cor, mural interativo de anotações estilo post-it (arrastável, redimensionável e com modo tela cheia), conversão de tarefas em notas e sistema completo de autenticação e perfil de usuários.
+                        </p>
+                        <ul class="project-tags" aria-label="Tecnologias do projeto">
+                            <li>React</li>
+                            <li>TypeScript</li>
+                            <li>Supabase</li>
+                            <li>Vercel</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/marieliburi/gerenciador_SME" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <span>GitHub</span>
+                                <span class="arrow" aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Projeto 3 -->
+                    <article class="surface-card project-card reveal">
+                        <div class="project-card-top">
+                            <div class="project-card-id">
+                                <span class="project-icon project-icon--png">
+                                    <img src="imagens/benford.png" alt="Ícone de gráfico decrescente do projeto Lei de Newcomb-Benford" loading="lazy">
+                                </span>
+                                <span class="project-index">03</span>
+                            </div>
+                            <span class="project-status">Dados &amp; Auditoria</span>
+                        </div>
+                        <h3 class="project-title">Auditoria Orçamentária com Lei de Newcomb-Benford</h3>
+                        <p class="project-description">
+                            Ferramenta web desenvolvida para auditoria estatística de dados públicos, aplicando a Lei de Newcomb-Benford em uma matriz combinada de 1º e 2º dígitos sobre a execução orçamentária municipal.
+                        </p>
+                        <ul class="project-tags" aria-label="Tecnologias do projeto">
+                            <li>Python</li>
+                            <li>Flask</li>
+                            <li>Análise de Dados</li>
+                            <li>Estatística</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/marieliburi/Analise-Gastos-Publicos-Benford" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <span>GitHub</span>
+                                <span class="arrow" aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Projeto 4 -->
+                    <article class="surface-card project-card reveal">
+                        <div class="project-card-top">
+                            <div class="project-card-id">
+                                <span class="project-icon project-icon--img">
+                                    <img src="imagens/vital-soma.jpg" alt="Logo do projeto Vital Soma" loading="lazy">
+                                </span>
+                                <span class="project-index">04</span>
+                            </div>
+                            <span class="project-status project-status--active">Publicado · 2025</span>
+                        </div>
+                        <h3 class="project-title">Vital Soma — Aplicativo de Saúde com IA</h3>
+                        <p class="project-description">
+                            Aplicativo voltado à área da saúde integrando modelos de Inteligência Artificial, Visão Computacional e Chatbot. Trabalho publicado em 2025 na revista científica <em>Research, Society and Development</em>.
+                        </p>
+                        <ul class="project-tags" aria-label="Tecnologias do projeto">
+                            <li>Inteligência Artificial</li>
+                            <li>Visão Computacional</li>
+                            <li>Chatbot</li>
+                            <li>Pesquisa Científica</li>
+                        </ul>
+                        <div class="project-links">
+                            <!-- TODO: Insira o link do repositório GitHub do Vital Soma -->
+                            <a href="https://github.com/marieliburi" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <span>GitHub</span>
+                                <span class="arrow" aria-hidden="true">→</span>
+                            </a>
+                            <a href="https://www.researchgate.net/publication/398398568_Vital_Soma_-_Software_mobile_de_monitoramento_de_saude_e_cuidado_corporal" target="_blank" rel="noopener noreferrer" class="project-link project-link--accent">
+                                <span>Ler Artigo</span>
+                                <span class="arrow" aria-hidden="true">→</span>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Seção secundária retrátil: Projetos Anteriores -->
+                <div class="archive-wrapper reveal">
+                    <button
+                        type="button"
+                        class="archive-toggle"
+                        id="archive-toggle"
+                        aria-expanded="false"
+                        aria-controls="archive-projects"
+                    >
+                        <span>Ver projetos acadêmicos e anteriores (6)</span>
+                        <svg class="archive-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
+
+                    <div class="archive-grid" id="archive-projects" hidden>
+                        <article class="surface-card archive-card">
+                            <img src="imagens/estufa.jpeg" alt="Protótipo do sistema de Irrigação Inteligente" class="archive-thumb" loading="lazy">
+                            <div class="archive-body">
+                                <span class="archive-date">Ago. 2025</span>
+                                <h4>Irrigação Inteligente</h4>
+                                <p>Automação com Arduino Uno monitorando umidade do solo, luminosidade e temperatura para acionar a bomba d'água sob demanda.</p>
+                                <div class="archive-links">
+                                    <a href="https://github.com/marieliburi/Sistema-de-Irrigacao-Arduino" target="_blank" rel="noopener noreferrer">GitHub →</a>
+                                    <a href="https://drive.google.com/file/d/1P9I8YwZNP8r8Y9CbAD9HFJFycRT5fKRf/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Documentação →</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="surface-card archive-card">
+                            <img src="imagens/SpringBoot.png" alt="Logo Spring Boot do projeto Gerenciamento de Jogos" class="archive-thumb" loading="lazy">
+                            <div class="archive-body">
+                                <span class="archive-date">Mar. 2025</span>
+                                <h4>Gerenciamento de Jogos</h4>
+                                <p>CRUD de categorias e plataformas com Java 17, Spring Boot, Spring Data, MySQL e interface responsiva em Bootstrap.</p>
+                                <div class="archive-links">
+                                    <a href="https://github.com/marieliburi/games-spring" target="_blank" rel="noopener noreferrer">GitHub →</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="surface-card archive-card">
+                            <img src="imagens/logoQT.jpg" alt="Logo do projeto Quality Time" class="archive-thumb" loading="lazy">
+                            <div class="archive-body">
+                                <span class="archive-date">2024</span>
+                                <h4>Quality Time</h4>
+                                <p>Aplicação para organização de atividades, definição de metas, cronogramas e controle de distrações no gerenciamento do tempo.</p>
+                                <div class="archive-links">
+                                    <a href="https://github.com/marieliburi/Quality-Time" target="_blank" rel="noopener noreferrer">GitHub →</a>
+                                    <a href="https://drive.google.com/file/d/1h5ZjpspZa33xvmgcgogZBXER9Kc40QJh/view?usp=sharing" target="_blank" rel="noopener noreferrer">Ver mais →</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="surface-card archive-card">
+                            <img src="imagens/bd.png" alt="Diagrama de banco de dados do sistema Assistência Social" class="archive-thumb" loading="lazy">
+                            <div class="archive-body">
+                                <span class="archive-date">2024</span>
+                                <h4>Assistência Social</h4>
+                                <p>Modelagem de dados, casos de uso e diagramas para gestão de benefícios, agendamento de visitas e geração de laudos.</p>
+                                <div class="archive-links">
+                                    <a href="https://github.com/marieliburi/Assistencia-Social" target="_blank" rel="noopener noreferrer">GitHub →</a>
+                                    <a href="https://github.com/marieliburi/Assistencia-Social/blob/main/EGN-AssistenciaSocial-Felipe-Marieli-2024.pdf" target="_blank" rel="noopener noreferrer">PDF →</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="surface-card archive-card">
+                            <img src="imagens/velox.png" alt="Logo do aplicativo Velox Job" class="archive-thumb" loading="lazy">
+                            <div class="archive-body">
+                                <span class="archive-date">2023</span>
+                                <h4>Velox Job</h4>
+                                <p>Aplicativo idealizado para conectar trabalhadores autônomos, informais e pessoas em busca de recolocação a oportunidades locais.</p>
+                                <div class="archive-links">
+                                    <a href="https://drive.google.com/file/d/13f2qLD4i-xYFRpfdxoRCQuKD-tR7QknL/view?usp=sharing" target="_blank" rel="noopener noreferrer">Ver mais →</a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="surface-card archive-card">
+                            <img src="imagens/desinfect20-1.jpg" alt="Protótipo do robô Desinfect-20" class="archive-thumb" loading="lazy">
+                            <div class="archive-body">
+                                <span class="archive-date">Set. 2020</span>
+                                <h4>Desinfect-20</h4>
+                                <p>Protótipo automatizado para higienização das mãos sem contato físico direto com o recipiente, desenvolvido durante a pandemia.</p>
+                                <div class="archive-links">
+                                    <a href="https://drive.google.com/file/d/1MKqfy6zRDYHvKcsIRrQrkW0IvGkgwsD3/view?usp=sharing" target="_blank" rel="noopener noreferrer">Ver mais →</a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             04. CONQUISTAS E PRODUÇÃO CIENTÍFICA
+        ====================================================== -->
+        <section class="section section--bordered" id="conquistas" aria-labelledby="conquistas-title">
+            <div class="container">
+                <header class="section-header reveal">
+                    <span class="section-number">04.</span>
+                    <div>
+                        <h2 id="conquistas-title" class="section-title">Produção Científica</h2>
+                        <p class="section-subtitle">
+                            Marcos em iniciação científica, publicações acadêmicas e premiações.
+                        </p>
+                    </div>
+                </header>
+
+                <ol class="timeline">
+                    <li class="timeline-item reveal">
+                        <span class="timeline-dot timeline-dot--active" aria-hidden="true"></span>
+                        <div class="surface-card timeline-card">
+                            <span class="timeline-date">Atual</span>
+                            <h3>Bolsista de Iniciação Científica (PIBICT-CEETEPS)</h3>
+                            <p>
+                                Desenvolvimento de pesquisa aplicada em Visão Computacional e Deep Learning para análise de vídeo em tempo real e segurança preventiva com foco em privacidade de dados.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="timeline-item reveal">
+                        <span class="timeline-dot" aria-hidden="true"></span>
+                        <div class="surface-card timeline-card">
+                            <span class="timeline-date">2025</span>
+                            <h3>Artigo Publicado &amp; III Simpósio InterAgro</h3>
+                            <p>
+                                Publicação científica na revista <em>Research, Society and Development</em> (projeto <strong>Vital Soma</strong>) e apresentação de trabalho no <strong>III Simpósio InterAgro</strong>.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="timeline-item reveal">
+                        <span class="timeline-dot" aria-hidden="true"></span>
+                        <div class="surface-card timeline-card">
+                            <span class="timeline-date">2021</span>
+                            <h3>Prêmio CNPq / MNR Jr de Iniciação Científica</h3>
+                            <p>
+                                Reconhecimento nacional concedido pelo CNPq e pela Mostra Nacional de Robótica (MNR Jr) pela atuação em pesquisa científica e inovação tecnológica.
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             05. CONTATO
+        ====================================================== -->
+        <section class="section section--bordered" id="contato" aria-labelledby="contato-title">
+            <div class="container">
+                <header class="section-header reveal">
+                    <span class="section-number">05.</span>
+                    <div>
+                        <h2 id="contato-title" class="section-title">Contato</h2>
+                        <p class="section-subtitle">
+                            Aberta a conversas sobre engenharia de software, ciência de dados, IA e pesquisa aplicada.
+                        </p>
+                    </div>
+                </header>
+
+                <div class="contact-grid">
+                    <!-- E-mail com botão de cópia rápida -->
+                    <article class="surface-card contact-card reveal">
+                        <div class="contact-info">
+                            <span class="contact-label">E-mail</span>
+                            <a href="mailto:mariburi2105@gmail.com" class="contact-value">mariburi2105@gmail.com</a>
+                        </div>
+                        <button type="button" class="copy-btn" data-copy="mariburi2105@gmail.com" aria-label="Copiar endereço de e-mail">
+                            Copiar
+                        </button>
+                    </article>
+
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/in/marieli-buri/" target="_blank" rel="noopener noreferrer" class="surface-card contact-card contact-card--link reveal">
+                        <div class="contact-info">
+                            <span class="contact-label">LinkedIn</span>
+                            <span class="contact-value">/in/marieli-buri</span>
+                        </div>
+                        <span class="contact-arrow" aria-hidden="true">→</span>
+                    </a>
+
+                    <!-- GitHub -->
+                    <a href="https://github.com/marieliburi" target="_blank" rel="noopener noreferrer" class="surface-card contact-card contact-card--link reveal">
+                        <div class="contact-info">
+                            <span class="contact-label">GitHub</span>
+                            <span class="contact-value">@marieliburi</span>
+                        </div>
+                        <span class="contact-arrow" aria-hidden="true">→</span>
+                    </a>
+
+                    <!-- WhatsApp -->
+                    <a href="https://wa.me/5514997747527" target="_blank" rel="noopener noreferrer" class="surface-card contact-card contact-card--link reveal">
+                        <div class="contact-info">
+                            <span class="contact-label">WhatsApp</span>
+                            <span class="contact-value">(14) 99774-7527</span>
+                        </div>
+                        <span class="contact-arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         RODAPÉ
+    ========================================================== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-copy">
+                &copy; <span id="current-year">2026</span> Marieli Buri.
+            </p>
+            <div class="footer-links">
+                <a href="https://www.instagram.com/marieliburi" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="#inicio">Topo ↑</a>
             </div>
         </div>
-        <button class="botao">
-            <a href="https://drive.google.com/file/d/1nLcTuba5lKGuh9iJD4E_768sd9l59vMA/view?usp=sharing" target="_blank"><i class="fas fa-download" ></i> Baixar Currículo!</a>
-        </button>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    </div>
-        
-    </section>
-    <!-- Seção de habilidades-->
-    <section id="habilidades">
-        <h2 class="h2Hab">Habilidades</h2>
-        <div class="container-habilidades">
-            <div class="habilidade">
-                <img src="imagens/GHtml.png" alt="Habilidade 1">
-                <p><b>HTML</b><br> Estruturação de páginas Web.</p>
-            </div>
-            <div class="habilidade">
-                <img src="imagens/GCss.png" alt="Habilidade 2">
-                <p><b>CSS</b><br> Estilização e design responsivo.</p>
-            </div>
-            <div class="habilidade">
-                <img src="imagens/GJs.png" alt="Habilidade 3">
-                <p><b>JavaScript</b><br>Linguagem dinâmica e interativa.</p>
-            </div>
-            <div class="habilidade">
-                <img src="imagens/GPython.png" alt="Habilidade 4">
-                <p><b>Python</b><br> Desenvolvimento e manipulação de dados.</p>
-            </div>
-            <div class="habilidade">
-                <img src="imagens/GMY.png" alt="Habilidade 5">
-                <p><b>MySQL</b><br> Modelagem e gerenciamento de dados.</p>
-            </div>
-            <div class="habilidade">
-                <img src="imagens/GColab.png" alt="Habilidade 6">
-                <p><b>Google Colab</b> Ambiente de desenvolvimento Python.</p>
-            </div>
-    </section>
+    </footer>
 
-    <!-- Seção de projetos-->
-    <section id="projetos">
-        <h2 class="h2Projeto">Projetos</h2>
-        <div class="container-projetos">
-            <div class="projeto">
-                <img class="foto-projeto" src="imagens/desinfect20-1.jpg" alt="Imagem projeto 1">
-                <!--Desinfet-20-->
-                <div class="info">
-                    <h3>Desinfect-20</h3>
-                    <p>Esse robô tem como objetivo principal desinfectar as mãos sem que a pessoa precise tocar o frasco, pois se  estiver contaminada pode infectar outras através da parte que foi tocada.</p>
-                    <p>Data: Set. 2020</p>
-                    <div class="botoes">
-                        <button  onclick="window.open('https://drive.google.com/file/d/1MKqfy6zRDYHvKcsIRrQrkW0IvGkgwsD3/view?usp=sharing', '_blank');"  class="botao-d">Ver mais</button>
-                        <button class="botao-g" style="display: none;"></style>>Git Hub</button>
-                    </div>
-                </div>
-            </div>
-            <!--Velox Job-->
-            <div class="projeto">
-                <img class="foto-projeto" src="imagens/velox.png" alt="Imagem projeto 1">
-                <div class="info">
-                    <h3>Velox Job</h3>
-                    <p>Descrição: O Velox Job é um aplicativo que foi criado com o
-                        objetivo de auxiliar cidadãos desempregados, trabalhadores
-                        informais e trabalhadores autônomos a conseguirem um
-                        emprego de forma mais rápida e eficiente.</p>
-                    <p>Data: De fev. a dez. 2023</p>
-                    <div class="botoes">
-                        <button onclick="window.open('https://drive.google.com/file/d/13f2qLD4i-xYFRpfdxoRCQuKD-tR7QknL/view?usp=sharing', '_blank');" class="botao-d">Ver mais</button>
-                        <button class="botao-g"  style="display: none;">Git Hub</button>
-                    </div>
-                </div>
-            </div>
-            <!--Quality Time-->
-            <div class="projeto">
-                <img class="foto-projeto" src="imagens/logoQT.jpg" alt="Imagem projeto 1">
-                <div class="info">
-                    <h3>Quality Time</h3>
-                    <p>Descrição: Esse projeto foi desenvolvido com o objetivo de facilitar a
-                        prática de gerenciamento de tempo de um usuário, através da
-                        organização e controle das atividades e o tempo gasto, a fim de
-                        maximizar a produtividade e eficiência do usuário. Para isso,
-                        desenvolve técnicas que visam priorizar o planejamento do
-                        tempo, estabelecer prioridades, definir metas, criar
-                        cronogramas, além de adotar estratégias para lidar com
-                        distrações.</p>
-                    <p>Data: De fev. a dez. 2024</p>
-                    <div class="botoes">
-                        <button onclick="window.open('https://drive.google.com/file/d/1h5ZjpspZa33xvmgcgogZBXER9Kc40QJh/view?usp=sharing', '_blank');" class="botao-d">Ver mais</button>
-                        <button onclick="window.open('https://github.com/marieliburi/Quality-Time', '_black')"class="botao-g">Git Hub</button>
-                    </div>
-                </div>
-            </div>
-            <!--Assistencia social-->
-            <div class="projeto">
-                <img class="foto-projeto" src="imagens/bd.png" alt="Imagem projeto 1">
-                <div class="info">
-                    <h3>Assistencia social</h3>
-                    <p>Descrição: Projeto de modelagem de dados para um sistema de assistência social, incluindo casos de uso, diagramas de sequência e atividades. Focado em representar e otimizar processos como cadastro de benefícios, aprovação, agendamento de visitas e geração de laudos. </p>
-                    <p>Data: De fev. a dez. 2024</p>
-                    <div class="botoes">
-                        <button onclick="window.open('https://github.com/marieliburi/Assistencia-Social/blob/main/EGN-AssistenciaSocial-Felipe-Marieli-2024.pdf', '_blank');" class="botao-d">Ver mais</button>
-                        <button onclick="window.open('https://github.com/marieliburi/Assistencia-Social', '_blank');"class="botao-g">Git Hub</button>
-                    </div>
-                </div>
-            </div>
-            <!--Games Springs-->
-            <div class="projeto">
-                <img class="foto-projeto" src="imagens/SpringBoot.png" alt="Imagem projeto 1">
-                <div class="info">
-                    <h3>Gerenciamento de Jogos</h3>
-                    <p>Descrição: Este projeto é um sistema de gerenciamento de categorias e plataformas, desenvolvido com Java 17, Spring Boot e MySQL. Ele permite ao usuário cadastrar, editar, remover e listar categorias, com persistência de dados eficiente através do Spring Data. A interface foi criada utilizando HTML e Bootstrap, proporcionando uma navegação simples e responsiva.</p>
-                    <p>Data: Mar. 2025</p>
-                    <div class="botoes">
-                        <button onclick="window.open('fazendo a docuemntação');" class="botao-d">Ver mais</button>
-                        <button onclick="window.open('https://github.com/marieliburi/games-spring', '_blank');"class="botao-g">Git Hub</button>
-                    </div>
-                </div>
-            </div>
-            <!--Irrigação Inteligente-->
-            <div class="projeto">
-                <img class="foto-projeto" src="imagens/estufa.jpeg" alt="Imagem projeto estufa">
-                <div class="info">
-                    <h3>Irrigação Inteligente</h3>
-                    <p>Este projeto implementa um sistema de irrigação automatizado utilizando Arduino Uno. O sistema mede a umidade do solo, a luminosidade ambiente e a temperatura, acionando uma bomba d'água apenas quando necessário. LEDs indicam o estado da leitura, irrigação, excesso de umidade e erros.</p>
-                    <p>Data: De ago. 2025</p>
-                    <div class="botoes">
-                        <button onclick="window.open('https://drive.google.com/file/d/1P9I8YwZNP8r8Y9CbAD9HFJFycRT5fKRf/view?usp=drive_link', '_blank');" class="botao-d">Ver mais</button>
-                        <button onclick="window.open('https://github.com/marieliburi/Sistema-de-Irrigacao-Arduino', '_blank');"class="botao-g">Git Hub</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Seção de contato-->
-    <section id="contato">
-        <h2 class="h2Cont">Informações de <span>Contato</span></h2>
-        <div class="container-contato">
-            <div class="contato-item">
-                <img src="imagens/email.png" class="img-email" alt="Email">
-                <p>Email:</p>
-                <a href="mailto:mariburi2105@gmail.com" target="_blank">mariburi2105@gmail.com</a>
-            </div>
-            <div class="contato-item">
-                <img src="imagens/telefone.png" class="img-tel" alt="Telefone">
-                <p>Telefone:</p>
-                <a href="https://wa.me/5514997747527"  target="_blank">(14) 99774-7527</a>
-            </div>
-            <div class="contato-item">
-                <img src="imagens/insta.png" class="insta" alt="Instagram">
-                <p>Instagram:</p>
-                <a href="https://www.instagram.com/marieliburi" target="_blank">@marieliburi</a>
-            </div>
-            <div class="contato-item">
-                <img src="imagens/linkedin.png" class="img-linkedin" alt="LinkedIn">
-                <p>LinkedIn:</p>
-                <a href="https://www.linkedin.com/in/marieli-buri/" target="_blank">Marieli Buri</a>
-            </div>
-        </div>
-    </section>
+    <script src="script.js" defer></script>
 </body>
 </html>
