@@ -1,8 +1,12 @@
 /* ==========================================================================
    MARIELI BURI — PORTFÓLIO (VANILLA JAVASCRIPT)
    Recursos: Scroll Reveal, Scrollspy, Menu Mobile, Efeito de Digitação,
-             Alternância de Tema, Arquivo de Projetos e Cópia de E-mail
+             Alternância de Tema, Orçamentos (WhatsApp/E-mail), Arquivo e Cópia
    ========================================================================== */
+
+// Configurações de contato para o formulário de orçamento (edite aqui facilmente)
+const WHATSAPP_NUMBER = "5514997747527";
+const CONTACT_EMAIL = "mariburi2105@gmail.com";
 
 document.addEventListener("DOMContentLoaded", () => {
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -15,6 +19,8 @@ document.addEventListener("DOMContentLoaded", () => {
     initScrollReveal(prefersReducedMotion);
     initTypingEffect(prefersReducedMotion);
     initHeroNetwork(prefersReducedMotion);
+    initSolutionsCarousel(prefersReducedMotion);
+    initQuoteForm();
     initArchiveToggle();
     initCopyButtons();
     initCurrentYear();
@@ -188,7 +194,7 @@ function initScrollReveal(prefersReducedMotion) {
 
     // Aplica stagger curto (60ms) entre irmãos nos grupos de cards
     const staggerContainers = document.querySelectorAll(
-        ".about-grid, .skills-grid, .timeline, .projects-grid, .contact-grid"
+        ".about-grid, .skills-grid, .timeline, .projects-grid, .models-grid"
     );
     staggerContainers.forEach((container) => {
         const items = container.querySelectorAll(":scope > .reveal");
@@ -274,7 +280,263 @@ function initTypingEffect(prefersReducedMotion) {
 }
 
 /* ==========================================================================
-   7. SEÇÃO RETRÁTIL DE PROJETOS ANTERIORES
+   6B. CARROSSEL VITRINE "O QUE EU POSSO FAZER" (FADE RÁPIDO · AUTOPLAY 3.5s)
+   ========================================================================== */
+function initSolutionsCarousel(prefersReducedMotion) {
+    const carousel = document.getElementById("solutions-carousel");
+    const slides = Array.from(document.querySelectorAll("#carousel-stage .carousel-slide"));
+    const prevBtn = document.getElementById("carousel-prev");
+    const nextBtn = document.getElementById("carousel-next");
+    const dots = Array.from(document.querySelectorAll("#carousel-dots .carousel-dot"));
+    const detailsInput = document.getElementById("quote-details");
+    const formSection = document.getElementById("form-orcamento");
+
+    if (!carousel || !slides.length || !dots.length) return;
+
+    const AUTOPLAY_DURATION = 3500;
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+    let autoplayTimer = null;
+
+    const stopAutoplay = () => {
+        if (autoplayTimer !== null) {
+            window.clearInterval(autoplayTimer);
+            autoplayTimer = null;
+        }
+    };
+
+    const startAutoplay = () => {
+        stopAutoplay();
+        if (document.hidden) return;
+        autoplayTimer = window.setInterval(() => {
+            goToSlide(currentIndex + 1, false);
+        }, AUTOPLAY_DURATION);
+    };
+
+    const goToSlide = (nextIndex, resetTimer = true) => {
+        const targetIndex = ((nextIndex % totalSlides) + totalSlides) % totalSlides;
+        if (targetIndex === currentIndex && !resetTimer) return;
+
+        slides.forEach((slide, i) => {
+            const isActive = i === targetIndex;
+            slide.classList.toggle("is-active", isActive);
+            slide.setAttribute("aria-hidden", String(!isActive));
+        });
+
+        currentIndex = targetIndex;
+
+        dots.forEach((dot, i) => {
+            const isActive = i === currentIndex;
+            dot.classList.toggle("is-active", isActive);
+            dot.setAttribute("aria-selected", String(isActive));
+        });
+
+        if (resetTimer) {
+            startAutoplay();
+        }
+    };
+
+    if (prevBtn) {
+        prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1, true));
+    }
+
+    if (nextBtn) {
+        nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1, true));
+    }
+
+    dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+            const target = Number(dot.getAttribute("data-slide"));
+            if (!Number.isNaN(target)) {
+                goToSlide(target, true);
+            }
+        });
+    });
+
+    // Clique no card/legenda rola até o formulário e preenche o tema se vazio
+    slides.forEach((slide) => {
+        slide.addEventListener("click", (event) => {
+            event.preventDefault();
+            const theme = slide.getAttribute("data-focus-quote");
+            if (detailsInput && theme && !detailsInput.value.trim()) {
+                detailsInput.value = `Tenho interesse em: ${theme}. `;
+            }
+            if (formSection) {
+                formSection.scrollIntoView({
+                    behavior: prefersReducedMotion ? "auto" : "smooth",
+                    block: "start",
+                });
+            }
+            if (detailsInput) {
+                window.setTimeout(() => detailsInput.focus({ preventScroll: true }), prefersReducedMotion ? 0 : 400);
+            }
+        });
+    });
+
+    carousel.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowLeft") {
+            goToSlide(currentIndex - 1, true);
+        } else if (event.key === "ArrowRight") {
+            goToSlide(currentIndex + 1, true);
+        }
+    });
+
+    // Suporte a swipe horizontal no mobile
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    carousel.addEventListener(
+        "touchstart",
+        (event) => {
+            if (!event.touches.length) return;
+            touchStartX = event.touches[0].clientX;
+            touchStartY = event.touches[0].clientY;
+        },
+        { passive: true }
+    );
+
+    carousel.addEventListener(
+        "touchend",
+        (event) => {
+            if (event.changedTouches.length) {
+                const dx = event.changedTouches[0].clientX - touchStartX;
+                const dy = event.changedTouches[0].clientY - touchStartY;
+
+                if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                    if (dx < 0) {
+                        goToSlide(currentIndex + 1, true);
+                    } else {
+                        goToSlide(currentIndex - 1, true);
+                    }
+                }
+            }
+        },
+        { passive: true }
+    );
+
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            stopAutoplay();
+        } else {
+            startAutoplay();
+        }
+    });
+
+    startAutoplay();
+}
+
+/* ==========================================================================
+   7. CONTRATAÇÃO & FORMULÁRIO DE ORÇAMENTO (WHATSAPP + E-MAIL)
+   ========================================================================== */
+function initQuoteForm() {
+    const form = document.getElementById("quote-form");
+    const nameInput = document.getElementById("quote-name");
+    const deadlineInput = document.getElementById("quote-deadline");
+    const detailsInput = document.getElementById("quote-details");
+    const feedbackEl = document.getElementById("quote-feedback");
+    const whatsappBtn = document.getElementById("btn-quote-whatsapp");
+    const emailBtn = document.getElementById("btn-quote-email");
+    const formSection = document.getElementById("form-orcamento");
+
+    if (!form || !nameInput || !deadlineInput || !detailsInput) return;
+
+    // Botões dos cards de modelo ("Orçar Projeto" / "Contratar por Hora")
+    document.querySelectorAll("[data-select-model]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const targetModel = btn.getAttribute("data-select-model");
+            const radio = form.querySelector(`input[name="quote-model"][value="${targetModel}"]`);
+            if (radio) {
+                radio.checked = true;
+            }
+            if (formSection) {
+                formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            window.setTimeout(() => nameInput.focus({ preventScroll: true }), 420);
+        });
+    });
+
+    // Limpa estado de erro ao digitar
+    [nameInput, detailsInput].forEach((input) => {
+        input.addEventListener("input", () => {
+            input.classList.remove("is-invalid");
+            if (feedbackEl && feedbackEl.classList.contains("is-error")) {
+                feedbackEl.textContent = "";
+                feedbackEl.classList.remove("is-error");
+            }
+        });
+    });
+
+    const collectAndValidate = () => {
+        const name = nameInput.value.trim();
+        const details = detailsInput.value.trim();
+        const selectedModel = form.querySelector('input[name="quote-model"]:checked')?.value || "Por Projeto";
+        const deadline = deadlineInput.value.trim();
+
+        nameInput.classList.toggle("is-invalid", !name);
+        detailsInput.classList.toggle("is-invalid", !details);
+
+        if (!name || !details) {
+            if (feedbackEl) {
+                feedbackEl.textContent = "Por favor, preencha seu nome/empresa e um breve resumo da demanda.";
+                feedbackEl.classList.add("is-error");
+            }
+            (!name ? nameInput : detailsInput).focus();
+            return null;
+        }
+
+        if (feedbackEl) {
+            feedbackEl.textContent = "";
+            feedbackEl.classList.remove("is-error");
+        }
+
+        return { name, selectedModel, deadline, details };
+    };
+
+    const buildMessage = (data) => {
+        const previsao = data.deadline || "A combinar";
+        return [
+            "Olá Marieli! Gostaria de solicitar um orçamento:",
+            `- Nome/Empresa: ${data.name}`,
+            `- Modelo: ${data.selectedModel}`,
+            `- Previsão: ${previsao}`,
+            `- Demanda: ${data.details}`,
+        ].join("\n");
+    };
+
+    if (whatsappBtn) {
+        whatsappBtn.addEventListener("click", () => {
+            const data = collectAndValidate();
+            if (!data) return;
+
+            const message = buildMessage(data);
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank", "noopener,noreferrer");
+
+            if (feedbackEl) {
+                feedbackEl.textContent = "Abrindo WhatsApp com o seu pedido preenchido...";
+            }
+        });
+    }
+
+    if (emailBtn) {
+        emailBtn.addEventListener("click", () => {
+            const data = collectAndValidate();
+            if (!data) return;
+
+            const subject = "Solicitação de Orçamento";
+            const body = buildMessage(data);
+            const mailtoUrl = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            window.location.href = mailtoUrl;
+
+            if (feedbackEl) {
+                feedbackEl.textContent = "Abrindo seu aplicativo de e-mail com os dados preenchidos...";
+            }
+        });
+    }
+}
+
+/* ==========================================================================
+   8. SEÇÃO RETRÁTIL DE PROJETOS ANTERIORES
    ========================================================================== */
 function initArchiveToggle() {
     const toggleBtn = document.getElementById("archive-toggle");

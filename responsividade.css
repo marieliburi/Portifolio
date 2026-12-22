@@ -14,7 +14,11 @@
         gap: 24px;
     }
 
-    .contact-grid {
+    .form-row {
+        grid-template-columns: 1.3fr 0.7fr;
+    }
+
+    .quote-actions {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -100,6 +104,12 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 24px;
     }
+
+    /* Modelos de contratação lado a lado */
+    .models-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
 }
 
 /* >= 1024px */
@@ -127,6 +137,8 @@
     .about-card,
     .skill-card,
     .project-card,
+    .model-card,
+    .quote-card,
     .timeline-card {
         padding: 22px;
     }
